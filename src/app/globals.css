@@ -81,3 +81,44 @@ main { max-width:1130px; margin:auto; padding:38px 44px 22px; }.page-heading { d
 .team-card h2.players { display: block; margin: 18px 0 0; min-height: 0; font-size: 24px; line-height: 1.3; font-weight: 650; letter-spacing: 0; color: #f1f3f4; overflow-wrap: anywhere; }
 @media(max-width:767px) { .team-card h2.players { margin-top: 12px; font-size: 18px; } }
 @media(max-height:500px) and (orientation:landscape) { .team-card h2.players { grid-column: 1; grid-row: 2 / 4; margin: 7px 0; font-size: 17px; } }
+
+/* Reserve the same labeled serve box for both teams, even with no balls. */
+.team-card .server-spheres {
+ width: 100%; height: 64px; min-height: 64px; flex-shrink: 0;
+ display: flex; flex-direction: row; align-items: center; justify-content: center;
+ gap: 12px; margin-top: 10px; padding: 8px 12px;
+ border: 1px solid #ffffff25; border-radius: 8px; background: #10131533;
+}
+.serve-box-label { color: #b9c2c8; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.team-card .server-spheres .serve-indicators { margin-inline: 0; min-width: 96px; height: 40px !important; }
+@media(max-width:767px) {
+ .team-card .server-spheres { height: 54px; min-height: 54px; gap: 6px; padding: 6px; }
+ .serve-box-label { font-size: 9px; letter-spacing: .5px; }
+ .team-card .server-spheres .serve-indicators { min-width: 0; flex: 1; }
+}
+@media(max-height:500px) and (orientation:landscape) {
+ .team-card .server-spheres { grid-column: 1 / -1; height: 48px; min-height: 48px; margin-top: 4px; }
+}
+
+@media(max-width:767px) {
+ .team-card .server-spheres { height: 40px; min-height: 40px; margin-top: 4px; padding: 3px 6px; }
+ .team-card .server-spheres .serve-indicators { height: 28px !important; }
+ .team-card .server-spheres svg { max-width: 28px; max-height: 28px; }
+ .team-card .score-actions { margin-top: 6px; }
+}
+@media(max-height:500px) and (orientation:landscape) {
+ .team-card .server-spheres { height: 34px; min-height: 34px; padding: 2px 6px; margin-top: 2px; }
+ .team-card .server-spheres .serve-indicators { height: 28px !important; }
+ .team-card .server-spheres svg { max-width: 28px; max-height: 28px; }
+ .team-card .score-actions { margin-top: 4px; }
+}
+
+/* Compact, centered serve box with room for either one or two balls. */
+.team-card .server-spheres {
+ width: min(100%, 190px);
+ margin-inline: auto;
+ justify-self: center;
+}
+@media(max-width:767px) {
+ .team-card .server-spheres { width: min(100%, 132px); }
+}

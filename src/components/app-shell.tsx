@@ -2,14 +2,13 @@
 import { useRemote } from './remote-provider';
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, ArrowUpRight, CircleDot, ClipboardList, Radio, Settings2, Trophy, WifiOff } from "lucide-react";
+import { Activity, ArrowUpRight, CircleDot, ClipboardList, Radio, Settings2, WifiOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navigation = [
   { href: "/", label: "Controller", icon: Radio },
   { href: "/connect", label: "Connect", icon: CircleDot },
   { href: "/setup", label: "Match setup", icon: ClipboardList },
-  { href: "/summary", label: "Summary", icon: Trophy },
   { href: "/settings", label: "Settings", icon: Settings2 },
 ];
 export function AppShell({ children }: { children: React.ReactNode }) {
