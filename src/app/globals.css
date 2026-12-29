@@ -122,3 +122,14 @@ main { max-width:1130px; margin:auto; padding:38px 44px 22px; }.page-heading { d
 @media(max-width:767px) {
  .team-card .server-spheres { width: min(100%, 132px); }
 }
+
+.completed-match-actions { padding: 12px 16px; flex-wrap: wrap; }
+.completion-dialog .completed-match-actions { padding: 0; }
+
+.completed-match-actions .new-match-button { background: #c3f36b; color: #101315; font-weight: 700; }
+.completed-match-actions .new-match-button:hover { background: #d2ff80; color: #101315; }
+.completed-results { font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; }
+.completed-results strong { font-size: 22px; }
+.completed-results ol { margin: 8px 0; list-style: none; padding: 0; }
+.completion-dialog { max-height: 90dvh; overflow-y: auto; }
+@media(max-width:767px) { .completed-results { font-size: 16px; } .completed-results strong { font-size: 19px; } }

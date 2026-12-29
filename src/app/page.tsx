@@ -3,7 +3,6 @@ import { ServeIndicators } from '@/components/scoreboard-preview';
 import { useRemote } from '@/components/remote-provider';
 import Link from "next/link";
 import { ArrowDownUp, Check, Minus, Plus, Settings2, Trophy } from "lucide-react";
-import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { useMockMatch } from "@/components/mock-provider";
 import { pointStatus, serveSpheres, type TeamId } from "@/lib/mock-match";
@@ -31,6 +30,7 @@ export default function ControllerPage() {
 
 
 
+      {(match.matchWinner || remote.match?.status==='FINISHED')&&<CompletedMatchActions />}
       {match.gameWinner&&<Completion key={`${match.gameNumber}-${match.gameWinner}`} />}
       <div className="controller-tools"><Button variant="ghost" disabled={blocked} onClick={() => operate({type:'swap-display',swapped:!swapped})}><ArrowDownUp /> Swap sides</Button><span className="tool-divider" /><span>{!rulesReady ? "Configure scoring rules in Match details" : `First to ${match.pointsToWin} · Win by ${match.winBy}`}</span><Link href="/settings" aria-label="Controller settings"><Settings2 size={18} /></Link></div>
     </section>
@@ -41,8 +41,21 @@ export default function ControllerPage() {
 }
 
 function Completion(){
- const {match,act,canUndo}=useMockMatch(); const remote=useRemote(); const blocked=!!remote.id&&remote.state!=='connected'; const ref=useRef<HTMLDialogElement>(null);
- useEffect(()=>{ref.current?.showModal();},[]);
- return <><div className="completion-banner"><strong>{match.teams[match.gameWinner!].players.join(" & ")} won {match.matchWinner?'the match':'the game'} · {match.teams.a.score}–{match.teams.b.score}</strong><Button variant="secondary" onClick={()=>ref.current?.showModal()}>View result</Button></div><dialog ref={ref} className="completion-dialog" aria-labelledby="result-title"><h2 id="result-title">{match.matchWinner?'Match complete':'Game complete'}</h2><p>{match.teams[match.gameWinner!].players.join(" & ")} wins · {match.teams.a.score}–{match.teams.b.score}</p><div className="serve-controls"><Button variant="secondary" disabled={blocked||!canUndo} onClick={()=>act({type:'undo'})}>Undo winning point</Button>{!match.matchWinner&&<Button disabled={blocked} onClick={()=>act({type:'next-game'})}>Start Next Game</Button>}<Button variant="secondary" onClick={()=>ref.current?.close()}>Close result</Button></div></dialog></>;
+ const {match,act,canUndo}=useMockMatch(); const remote=useRemote(); const blocked=!!remote.id&&remote.state!=='connected';
+ const winner=match.matchWinner??match.gameWinner!;
+ return <div className="completion-banner">
+  {match.matchWinner&&<div className="completed-results"><strong>{match.teams[winner].players.join(" & ")} won the match</strong>{' '}<span>{match.completed.map(game=>`${game[winner]}-${game[winner==='a'?'b':'a']}`).join(', ')}.</span></div>}
+  <Button variant="secondary" disabled={blocked||!canUndo} onClick={()=>act({type:'undo'})}>Undo winning point</Button>
+  {!match.matchWinner&&<Button disabled={blocked} onClick={()=>act({type:'next-game'})}>Start Next Game</Button>}
+ </div>;
 }
 
+
+function CompletedMatchActions(){
+ const {operate}=useMockMatch();const remote=useRemote();
+ const blocked=!!remote.id&&remote.state!=='connected';
+ return <div className="operation-buttons completed-match-actions">
+  <Button asChild className="new-match-button"><Link href="/setup?new=1">New match</Link></Button>
+  <Button variant="secondary" disabled={blocked||(!!remote.id&&!remote.scoring?.current.match)} onClick={()=>operate({type:'rematch'})}>Restart with same team</Button>
+ </div>;
+}
