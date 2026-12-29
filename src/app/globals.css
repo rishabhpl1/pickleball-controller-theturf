@@ -133,3 +133,11 @@ main { max-width:1130px; margin:auto; padding:38px 44px 22px; }.page-heading { d
 .completed-results ol { margin: 8px 0; list-style: none; padding: 0; }
 .completion-dialog { max-height: 90dvh; overflow-y: auto; }
 @media(max-width:767px) { .completed-results { font-size: 16px; } .completed-results strong { font-size: 19px; } }
+
+.match-result { padding: 0 16px 12px; }
+
+.completion-banner .completed-match-actions { display: contents; }
+.match-result { margin: 0 16px 16px; padding: 18px 20px; border: 1px solid #c3f36b70; border-radius: 10px; background: #c3f36b12; text-align: center; color: #f1f3f4; }
+.match-result strong { color: #c3f36b; font-size: 26px; }
+.match-result > span { font-size: 22px; white-space: normal; }
+@media(max-width:767px) { .match-result { margin: 0 8px 10px; padding: 14px 10px; } .match-result strong { font-size: 21px; } .match-result > span { font-size: 18px; } }
