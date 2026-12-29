@@ -1,0 +1,40 @@
+{
+  "matches": {
+    "match-101": {
+      "matchId": "match-101",
+      "tournamentName": "The Turf Pickleball Open",
+      "matchType": "DOUBLES",
+      "teamA": {
+        "name": "Team A",
+        "player1": "Rishabh",
+        "player2": "Deepak",
+        "score": 8,
+        "gamesWon": 1
+      },
+      "teamB": {
+        "name": "Team B",
+        "player1": "Rohit",
+        "player2": "Aman",
+        "score": 6,
+        "gamesWon": 0
+      },
+      "servingTeam": "A",
+      "serverNumber": 2,
+      "currentGame": 2,
+      "scoreboardVisible": true,
+      "status": "LIVE",
+      "revision": 15,
+      "updatedAt": 1790000000000
+    }
+  },
+  "matchAccess": {
+    "match-101": {
+      "viewers": {
+        "REPLACE_WITH_BROADCASTER_UID": true
+      },
+      "editors": {
+        "REPLACE_WITH_CONTROLLER_UID": true
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "pickleball-score-remote",
+  "version": "1.0.0",
+  "description": "Mobile pickleball scoreboard controller with Firebase synchronization",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "emulators": "npm run build:scoring && firebase emulators:start --only auth,database,functions --project pickleball-live-75796",
+    "test:firebase": "npm run build:scoring && firebase emulators:exec --only auth,database,functions --project pickleball-live-75796 \"tsx scripts/firebase-test.ts && tsx scripts/scoring-firebase-test.ts && tsx scripts/seed-emulator.ts && playwright test --config playwright.firebase.config.ts\"",
+    "seed:emulator": "tsx scripts/seed-emulator.ts",
+    "build:scoring": "node scripts/build-scoring.mjs",
+    "test:overlay:firebase": "npm run build:scoring && firebase emulators:exec --only auth,database,functions --project pickleball-live-75796 \"tsx scripts/overlay-firebase-test.ts\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.5.5",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "firebase": "^13.5.1",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "firebase-tools": "^16.0.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3"
+  },
+  "private": true
+}

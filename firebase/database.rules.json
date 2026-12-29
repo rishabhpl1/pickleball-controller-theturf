@@ -1,0 +1,104 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "matches": {
+      "$matchId": {
+        ".read": "auth != null && root.child('matchAccess').child($matchId).child('editors').child(auth.uid).val() == true",
+        ".write": false,
+        ".validate": "$matchId.matches(/^[A-Za-z0-9_-]{1,80}$/) && newData.hasChildren(['matchId','tournamentName','matchType','teamA','teamB','servingTeam','serverNumber','currentGame','scoreboardVisible','status','revision','updatedAt']) && (!data.exists() || (newData.child('revision').val() == data.child('revision').val() + 1 && newData.child('updatedAt').val() >= data.child('updatedAt').val())) && ((newData.child('matchType').val() == 'DOUBLES' && newData.child('teamA/player2').isString() && newData.child('teamA/player2').val().matches(/.*[^ ].*/) && newData.child('teamB/player2').isString() && newData.child('teamB/player2').val().matches(/.*[^ ].*/)) || (newData.child('matchType').val() == 'SINGLES' && newData.child('serverNumber').val() == 1 && (!newData.child('teamA/player2').exists() || newData.child('teamA/player2').val() == '') && (!newData.child('teamB/player2').exists() || newData.child('teamB/player2').val() == '')))",
+        "matchId": {
+          ".validate": "newData.isString() && newData.val() == $matchId"
+        },
+        "tournamentName": {
+          ".validate": "newData.isString() && newData.val().length <= 80 && newData.val().matches(/.*[^ ].*/)"
+        },
+        "matchType": {
+          ".validate": "newData.val() == 'SINGLES' || newData.val() == 'DOUBLES'"
+        },
+        "teamA": {
+          ".validate": "newData.hasChildren(['name','player1','score','gamesWon'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length <= 40 && newData.val().matches(/.*[^ ].*/)"
+          },
+          "player1": {
+            ".validate": "newData.isString() && newData.val().length <= 60 && newData.val().matches(/.*[^ ].*/)"
+          },
+          "player2": {
+            ".validate": "newData.isString() && newData.val().length <= 60"
+          },
+          "score": {
+            ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 99"
+          },
+          "gamesWon": {
+            ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 9"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "teamB": {
+          ".validate": "newData.hasChildren(['name','player1','score','gamesWon'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length <= 40 && newData.val().matches(/.*[^ ].*/)"
+          },
+          "player1": {
+            ".validate": "newData.isString() && newData.val().length <= 60 && newData.val().matches(/.*[^ ].*/)"
+          },
+          "player2": {
+            ".validate": "newData.isString() && newData.val().length <= 60"
+          },
+          "score": {
+            ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 99"
+          },
+          "gamesWon": {
+            ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 9"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "servingTeam": {
+          ".validate": "newData.val() == 'A' || newData.val() == 'B'"
+        },
+        "serverNumber": {
+          ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 1 && newData.val() <= 2"
+        },
+        "currentGame": {
+          ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 1 && newData.val() <= 19"
+        },
+        "scoreboardVisible": {
+          ".validate": "newData.isBoolean()"
+        },
+        "status": {
+          ".validate": "newData.val() == 'SCHEDULED' || newData.val() == 'LIVE' || newData.val() == 'FINISHED'"
+        },
+        "revision": {
+          ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 9007199254740991"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= now - 300000 && newData.val() <= now + 10000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "matchAccess": {
+      ".read": false,
+      ".write": false
+    },
+    "scoring": {
+      "$matchId": {
+        ".read": "auth != null && root.child('matchAccess').child($matchId).child('editors').child(auth.uid).val() == true",
+        ".write": false
+      }
+    },
+    "overlays": {
+      "$matchId": {
+        ".read": "auth != null && root.child('matchAccess').child($matchId).child('editors').child(auth.uid).val() == true",
+        ".write": false
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+# Dependencies and generated build output
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+/functions/generated/
+
+# Local environment and credentials
+.env*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+
+# Hosting and emulator state
+.vercel/
+.firebase/
+firebase-export-*/
+
+# Test reports and logs
+playwright-report/
+test-results/
+blob-report/
+*.log
+
+# One-off local migration and editing scripts
+/.auth-migrate.py
+/.phase5-*.py
+/.phase5-test.sh
+/.phase7-check.sh
+
+# Local database imports/exports (test fixture lives in firebase/)
+/firebase-database.json
+/match-101.json
+
+# OS/editor temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+__pycache__/
