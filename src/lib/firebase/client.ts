@@ -35,7 +35,7 @@ function initialize() {
       });
   const auth = getAuth(app);
   const database = getDatabase(app);
-  const functions = getFunctions(app, "us-central1");
+  const functions = getFunctions(app, "asia-southeast1");
   if (emulator) {
     const host = process.env.NEXT_PUBLIC_FIREBASE_EMULATOR_HOST || "127.0.0.1";
     connectAuthEmulator(auth, `http://${host}:9099`, { disableWarnings: true });

@@ -27,7 +27,7 @@ export async function callable(
   name = "pairing",
 ) {
   const r = await fetch(
-    `http://127.0.0.1:5001/${project}/us-central1/${name}`,
+    `http://127.0.0.1:5001/${project}/asia-southeast1/${name}`,
     {
       method: "POST",
       headers: {

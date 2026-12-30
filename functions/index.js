@@ -12,7 +12,7 @@ const fail = (code, message) => {
   throw new HttpsError(code, message);
 };
 export const activeSessions = onCall(
-  { region: "us-central1", maxInstances: 10 },
+  { region: "asia-southeast1", maxInstances: 10 },
   async (request) => {
     const uid = request.auth?.uid;
     if (!uid) fail("unauthenticated", "Sign in first.");
@@ -33,7 +33,7 @@ export const activeSessions = onCall(
   },
 );
 export const scoring = onCall(
-  { region: "us-central1", maxInstances: 10 },
+  { region: "asia-southeast1", maxInstances: 10 },
   async (request) => {
     const uid = request.auth?.uid;
     if (!uid) fail("unauthenticated", "Sign in first.");

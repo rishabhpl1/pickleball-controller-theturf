@@ -158,7 +158,7 @@ export class MatchService {
     this.emit();
     try {
       await httpsCallable(
-        getFunctions(this.db.app),
+        getFunctions(this.db.app, "asia-southeast1"),
         "scoring",
       )({ matchId: this.id, revision, id: crypto.randomUUID(), action });
     } finally {
