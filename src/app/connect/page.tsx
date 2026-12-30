@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useRemote } from "@/components/remote-provider";
 import { Button } from "@/components/ui/button";
@@ -40,15 +41,7 @@ export default function ConnectPage() {
             Email
             <input name="email" type="email" autoComplete="username" required />
           </label>
-          <label>
-            Password
-            <input
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-            />
-          </label>
+          <PasswordField />
           <Button disabled={busy || !remote.ready}>Log in</Button>
         </form>
       ) : (
@@ -129,6 +122,37 @@ export default function ConnectPage() {
       <Link className="nav-link" href="/">
         Open controller
       </Link>
+    </div>
+  );
+}
+
+function PasswordField() {
+  const [visible, setVisible] = useState(false);
+  const Icon = visible ? EyeOff : Eye;
+  return (
+    <div className="relative">
+      <label>
+        Password
+        <input
+          name="password"
+          type={visible ? "text" : "password"}
+          autoComplete="current-password"
+          spellCheck={false}
+          style={{ paddingRight: 48 }}
+          required
+        />
+      </label>
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        className="absolute right-0 bottom-0"
+        aria-label={visible ? "Hide password" : "Show password"}
+        onMouseDown={(event) => event.preventDefault()}
+        onClick={() => setVisible((value) => !value)}
+      >
+        <Icon aria-hidden="true" />
+      </Button>
     </div>
   );
 }

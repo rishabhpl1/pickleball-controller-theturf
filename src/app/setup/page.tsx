@@ -39,16 +39,16 @@ function SetupForm() {
       remote.match?.status === "FINISHED")
   )
     return (
-      <section className="panel">
+      <section className="panel remote-setup">
         <h1>Remote match setup</h1>
         <p>
           {remote.scoring?.current.match
             ? "Scoring rules are already configured and stay fixed for this match."
             : "This match has earlier games or is finished. Start a new match to enable game completion with a complete game history."}
         </p>
-        <Link className="nav-link" href="/setup?new=1">
-          Set up a new match
-        </Link>
+        <Button asChild className="w-full sm:w-auto">
+          <Link href="/setup?new=1">Set up a new match</Link>
+        </Button>
       </section>
     );
   return (

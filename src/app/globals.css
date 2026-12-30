@@ -612,6 +612,21 @@ h1 {
   vertical-align: middle;
   margin-right: 8px;
 }
+.panel.remote-setup {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.remote-setup h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+.remote-setup p {
+  margin: 8px 0 16px;
+  color: #b9c2c8;
+}
 .connection-panel {
   display: grid;
   gap: 20px;
