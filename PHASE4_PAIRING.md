@@ -39,13 +39,13 @@ Disconnect is an acknowledged backend operation: it clears the active slot but r
 
 Callable request/response summary (use SDK `getHttpsCallable("pairing")`):
 
-| Action | Request fields | Caller | Successful result |
-| --- | --- | --- | --- |
-| register | matchId, code | owner | `{ expiresAt }` |
-| redeem | code | authenticated remote | `{ matchId }` |
-| disconnect | matchId | granted remote | `{ matchId }` |
-| reconnect | matchId | granted remote, free slot | `{ matchId }` |
-| revoke | matchId | owner | `{ matchId }` |
+| Action     | Request fields | Caller                    | Successful result |
+| ---------- | -------------- | ------------------------- | ----------------- |
+| register   | matchId, code  | owner                     | `{ expiresAt }`   |
+| redeem     | code           | authenticated remote      | `{ matchId }`     |
+| disconnect | matchId        | granted remote            | `{ matchId }`     |
+| reconnect  | matchId        | granted remote, free slot | `{ matchId }`     |
+| revoke     | matchId        | owner                     | `{ matchId }`     |
 
 Missing authentication returns `unauthenticated`; invalid/expired/reused codes return `permission-denied`; an occupied controller slot returns `failed-precondition`. A lost redemption response can be recovered by refreshing: the server session records the successful grant. Persist the Android owner account independently of the browser identity.
 

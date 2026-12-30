@@ -2,7 +2,6 @@
 
 See [Phase 4 pairing and required Android changes](PHASE4_PAIRING.md) for authentication, backend setup and migration.
 
-
 ## Scope and Android source of truth
 
 Inspected `/home/rishabh/pickleball/pickleballscoreboard`:
@@ -24,8 +23,20 @@ Shared path: `/matches/{matchId}`. Phase 4 replaces editor/viewer ACLs with trus
   "matchId": "match-101",
   "tournamentName": "The Turf Pickleball Open",
   "matchType": "DOUBLES",
-  "teamA": { "name": "Team A", "player1": "Rishabh", "player2": "Deepak", "score": 8, "gamesWon": 1 },
-  "teamB": { "name": "Team B", "player1": "Rohit", "player2": "Aman", "score": 6, "gamesWon": 0 },
+  "teamA": {
+    "name": "Team A",
+    "player1": "Rishabh",
+    "player2": "Deepak",
+    "score": 8,
+    "gamesWon": 1
+  },
+  "teamB": {
+    "name": "Team B",
+    "player1": "Rohit",
+    "player2": "Aman",
+    "score": 6,
+    "gamesWon": 0
+  },
   "servingTeam": "A",
   "serverNumber": 2,
   "currentGame": 2,
@@ -38,24 +49,24 @@ Shared path: `/matches/{matchId}`. Phase 4 replaces editor/viewer ACLs with trus
 
 The timestamp above is illustrative; writes use `serverTimestamp()`.
 
-| Field | Type and limits |
-| --- | --- |
-| matchId | String equal to path ID, `[A-Za-z0-9_-]{1,80}` |
-| tournamentName | Nonblank string, at most 80 characters |
-| matchType | `SINGLES` / `DOUBLES` |
-| teamA / teamB | Objects, only the team fields shown above |
-| name | Nonblank string, at most 40 characters |
-| player1 | Nonblank string, at most 60 characters |
-| player2 | Doubles: nonblank string <=60; singles: absent or empty string |
-| score | Integer 0–99 |
-| gamesWon | Integer 0–9 |
-| servingTeam | `A` / `B` (uppercase on wire) |
-| serverNumber | Integer 1 or 2; singles requires 1 |
-| currentGame | Integer 1–19 |
-| scoreboardVisible | Boolean |
-| status | `SCHEDULED` / `LIVE` / `FINISHED` |
-| revision | Safe nonnegative integer; every update increments exactly one |
-| updatedAt | Server Unix timestamp in milliseconds; nondecreasing and near server time |
+| Field             | Type and limits                                                           |
+| ----------------- | ------------------------------------------------------------------------- |
+| matchId           | String equal to path ID, `[A-Za-z0-9_-]{1,80}`                            |
+| tournamentName    | Nonblank string, at most 80 characters                                    |
+| matchType         | `SINGLES` / `DOUBLES`                                                     |
+| teamA / teamB     | Objects, only the team fields shown above                                 |
+| name              | Nonblank string, at most 40 characters                                    |
+| player1           | Nonblank string, at most 60 characters                                    |
+| player2           | Doubles: nonblank string <=60; singles: absent or empty string            |
+| score             | Integer 0–99                                                              |
+| gamesWon          | Integer 0–9                                                               |
+| servingTeam       | `A` / `B` (uppercase on wire)                                             |
+| serverNumber      | Integer 1 or 2; singles requires 1                                        |
+| currentGame       | Integer 1–19                                                              |
+| scoreboardVisible | Boolean                                                                   |
+| status            | `SCHEDULED` / `LIVE` / `FINISHED`                                         |
+| revision          | Safe nonnegative integer; every update increments exactly one             |
+| updatedAt         | Server Unix timestamp in milliseconds; nondecreasing and near server time |
 
 Android rejects control characters in text and any unknown keys in the match/team objects. The adapter validates these constraints without type coercion. It preserves all existing supported fields when updating one operation.
 

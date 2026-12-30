@@ -1,30 +1,28 @@
 {
-    "database":  {
-                     "rules":  "firebase/database.rules.json"
-                 },
-    "emulators":  {
-                      "database":  {
-                                       "host":  "127.0.0.1",
-                                       "port":  9000
-                                   },
-                      "auth":  {
-                                   "host":  "127.0.0.1",
-                                   "port":  9099
-                               },
-                      "ui":  {
-                                 "enabled":  false
-                             },
-                      "singleProjectMode":  true,
-                      "functions":  {
-                                        "host":  "127.0.0.1",
-                                        "port":  5001
-                                    }
-                  },
-    "functions":  {
-                      "source":  "functions",
-                      "runtime":  "nodejs24",
-                      "predeploy":  [
-                                        "npm run build:scoring"
-                                    ]
-                  }
+  "database": {
+    "rules": "firebase/database.rules.json"
+  },
+  "emulators": {
+    "database": {
+      "host": "127.0.0.1",
+      "port": 9000
+    },
+    "auth": {
+      "host": "127.0.0.1",
+      "port": 9099
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true,
+    "functions": {
+      "host": "127.0.0.1",
+      "port": 5001
+    }
+  },
+  "functions": {
+    "source": "functions",
+    "runtime": "nodejs24",
+    "predeploy": ["npm run build:scoring"]
+  }
 }

@@ -14,7 +14,9 @@
     "test:firebase": "npm run build:scoring && firebase emulators:exec --only auth,database,functions --project pickleball-live-75796 \"tsx scripts/firebase-test.ts && tsx scripts/scoring-firebase-test.ts && tsx scripts/seed-emulator.ts && playwright test --config playwright.firebase.config.ts\"",
     "seed:emulator": "tsx scripts/seed-emulator.ts",
     "build:scoring": "node scripts/build-scoring.mjs",
-    "test:overlay:firebase": "npm run build:scoring && firebase emulators:exec --only auth,database,functions --project pickleball-live-75796 \"tsx scripts/overlay-firebase-test.ts\""
+    "test:overlay:firebase": "npm run build:scoring && firebase emulators:exec --only auth,database,functions --project pickleball-live-75796 \"tsx scripts/overlay-firebase-test.ts\"",
+    "format": "prettier --write . --ignore-path .gitignore --ignore-path .prettierignore",
+    "format:check": "prettier --check . --ignore-path .gitignore --ignore-path .prettierignore"
   },
   "keywords": [],
   "author": "",
@@ -40,6 +42,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "firebase-tools": "^16.0.1",
+    "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3"

@@ -32,15 +32,15 @@ In another terminal use `npm run seed:emulator` for test fixtures only. Never se
 
 Copy `.env.example` to `.env.local` for local emulators. All NEXT_PUBLIC values are embedded at build time and visible to browsers. Rebuild after changing them.
 
-| Variable | Purpose |
-| --- | --- |
+| Variable                           | Purpose                                                                       |
+| ---------------------------------- | ----------------------------------------------------------------------------- |
 | NEXT_PUBLIC_FIREBASE_USE_EMULATORS | Explicit `true` locally; `false` in production. Unset defaults to production. |
-| NEXT_PUBLIC_FIREBASE_EMULATOR_HOST | Emulator host, normally 127.0.0.1; ignored in production. |
-| NEXT_PUBLIC_FIREBASE_PROJECT_ID | Firebase project ID |
-| NEXT_PUBLIC_FIREBASE_DATABASE_URL | Exact regional Realtime Database URL |
-| NEXT_PUBLIC_FIREBASE_API_KEY | Firebase web app API key |
-| NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN | Firebase web app auth domain |
-| NEXT_PUBLIC_FIREBASE_APP_ID | Firebase web app ID |
+| NEXT_PUBLIC_FIREBASE_EMULATOR_HOST | Emulator host, normally 127.0.0.1; ignored in production.                     |
+| NEXT_PUBLIC_FIREBASE_PROJECT_ID    | Firebase project ID                                                           |
+| NEXT_PUBLIC_FIREBASE_DATABASE_URL  | Exact regional Realtime Database URL                                          |
+| NEXT_PUBLIC_FIREBASE_API_KEY       | Firebase web app API key                                                      |
+| NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN   | Firebase web app auth domain                                                  |
+| NEXT_PUBLIC_FIREBASE_APP_ID        | Firebase web app ID                                                           |
 
 Use real Firebase web configuration in production, not emulator placeholders. Never put Admin credentials, service account keys, passwords, or stream keys in NEXT_PUBLIC variables. Functions use runtime credentials; `FIREBASE_DATABASE_URL` can override their database URL when deploying to a different project.
 
@@ -83,10 +83,7 @@ npm ci --prefix functions
 npx firebase deploy --only database:rules,functions --project YOUR_PROJECT_ID
 ```
 
-The configured predeploy command generates the scoring backend. If using another project, configure its Functions database URL before deployment. Review Firebase billing and runtime configuration in your project.
-3. Import this repository into Vercel, select Next.js and Node 24, and use `npm ci` / `npm run build`. `vercel.json` configures the framework and prevents stale service-worker responses.
-4. Set all production web Firebase variables above in Vercel, explicitly setting emulator use to `false`. Deploy, add the resulting domain to Firebase Authentication authorized domains, and redeploy if build-time variables change. Keep preview deployments isolated from production data.
-5. On the HTTPS deployment, sign in with an authorized account, connect to a real Android session, and perform the physical checks below before releasing to users.
+The configured predeploy command generates the scoring backend. If using another project, configure its Functions database URL before deployment. Review Firebase billing and runtime configuration in your project. 3. Import this repository into Vercel, select Next.js and Node 24, and use `npm ci` / `npm run build`. `vercel.json` configures the framework and prevents stale service-worker responses. 4. Set all production web Firebase variables above in Vercel, explicitly setting emulator use to `false`. Deploy, add the resulting domain to Firebase Authentication authorized domains, and redeploy if build-time variables change. Keep preview deployments isolated from production data. 5. On the HTTPS deployment, sign in with an authorized account, connect to a real Android session, and perform the physical checks below before releasing to users.
 
 ## Physical Android acceptance checks
 
@@ -122,4 +119,3 @@ Remove-NetFirewallRule -DisplayName 'Pickleball dev 3000'
 ```
 
 WSL mirrored networking can allow direct LAN access without portproxy, but may require a Hyper-V firewall inbound rule. See [Microsoft's WSL networking guide](https://learn.microsoft.com/en-us/windows/wsl/networking). This project's setup does not change your Windows firewall or networking automatically. HTTP LAN preview supports scoring; vibration depends on browser/security context. Installation and wake lock require HTTPS; use the deployed HTTPS site for these checks.
-

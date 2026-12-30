@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+coverage/
+functions/generated/
+playwright-report/
+test-results/
+blob-report/
+.firebase/
+.vercel/
+package-lock.json
+functions/package-lock.json
+next-env.d.ts
+AGENTS.md
+AGENTS.MD
