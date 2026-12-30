@@ -612,6 +612,52 @@ h1 {
   vertical-align: middle;
   margin-right: 8px;
 }
+.connection-panel {
+  display: grid;
+  gap: 20px;
+}
+.connection-session {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.connection-session-details {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.connection-session-details > span {
+  color: #a1a9b0;
+  font-size: 13px;
+}
+.connection-badge {
+  border: 1px solid #ffffff26;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+.connection-badge[data-connected="true"] {
+  background: #bef26415;
+  border-color: #bef26440;
+  color: #bef264;
+}
+.connection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid #ffffff10;
+  padding-top: 20px;
+}
+@media (max-width: 520px) {
+  .connection-actions > button {
+    width: 100%;
+  }
+}
 .connect-panel {
   text-align: center;
   max-width: 550px;

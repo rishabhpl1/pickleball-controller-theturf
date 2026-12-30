@@ -18,7 +18,9 @@ export default function ConnectPage() {
     <div className="secondary-page">
       <h1>Connect to your livestream.</h1>
       <p className="page-intro">
-        Sign in with your Android app email and password.
+        {remote.uid
+          ? "Choose a session to control your livestream scoreboard."
+          : "Sign in with your Android app email and password."}
       </p>
       {!remote.uid ? (
         <form
@@ -50,7 +52,7 @@ export default function ConnectPage() {
           <Button disabled={busy || !remote.ready}>Log in</Button>
         </form>
       ) : (
-        <section className="panel">
+        <section className="panel connection-panel">
           <h2>Active sessions</h2>
           {!remote.sessions.length && (
             <p>
@@ -59,33 +61,61 @@ export default function ConnectPage() {
             </p>
           )}
           {remote.sessions.map((s) => (
-            <p key={s.id}>
-              {s.name} (match: {s.id}){" "}
-              <Button
-                disabled={busy || remote.id === s.id}
-                onClick={() => void run(() => remote.connect(s.id))}
-              >
-                {remote.id === s.id ? "Connected" : "Connect to session"}
-              </Button>
-            </p>
+            <div className="connection-session" key={s.id}>
+              <div className="connection-session-details">
+                <strong>{s.name}</strong>
+                <span>Match: {s.id}</span>
+              </div>
+              {remote.id === s.id ? (
+                <span
+                  className="connection-badge"
+                  data-connected={remote.state === "connected"}
+                >
+                  {remote.state === "connected"
+                    ? "Connected"
+                    : remote.state === "pending"
+                      ? "Updating…"
+                      : remote.state === "connecting"
+                        ? "Connecting…"
+                        : remote.state === "error"
+                          ? "Connection error"
+                          : "Disconnected"}
+                </span>
+              ) : (
+                <Button
+                  disabled={busy || remote.state === "pending"}
+                  onClick={() => void run(() => remote.connect(s.id))}
+                >
+                  Connect to session
+                </Button>
+              )}
+            </div>
           ))}
-          <Button disabled={busy} onClick={() => void run(remote.refresh)}>
-            Refresh active sessions
-          </Button>
-          {remote.id && (
+          <div className="connection-actions">
             <Button
-              disabled={busy || remote.state === "pending"}
-              onClick={() => void run(remote.leave)}
+              variant="secondary"
+              disabled={busy}
+              onClick={() => void run(remote.refresh)}
             >
-              Disconnect from session
+              Refresh active sessions
             </Button>
-          )}
-          <Button
-            disabled={busy || remote.state === "pending"}
-            onClick={() => void run(remote.logout)}
-          >
-            Logout
-          </Button>
+            {remote.id && (
+              <Button
+                variant="secondary"
+                disabled={busy || remote.state === "pending"}
+                onClick={() => void run(remote.leave)}
+              >
+                Disconnect from session
+              </Button>
+            )}
+            <Button
+              variant="ghost"
+              disabled={busy || remote.state === "pending"}
+              onClick={() => void run(remote.logout)}
+            >
+              Logout
+            </Button>
+          </div>
         </section>
       )}
       <p role="status">{remote.message}</p>
