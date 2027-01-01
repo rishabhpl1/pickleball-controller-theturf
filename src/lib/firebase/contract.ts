@@ -6,6 +6,7 @@ export interface WireTeam {
   score: number;
   gamesWon: number;
 }
+type SetScore = { teamA: number; teamB: number };
 export interface WireMatch {
   matchId: string;
   tournamentName: string;
@@ -15,6 +16,7 @@ export interface WireMatch {
   servingTeam: "A" | "B";
   serverNumber: 1 | 2;
   currentGame: number;
+  setScores?: Record<number, SetScore> | (SetScore | null)[];
   scoreboardVisible: boolean;
   status: "SCHEDULED" | "LIVE" | "FINISHED";
   revision: number;
@@ -56,6 +58,7 @@ export function parseMatch(id: string, raw: unknown): WireMatch {
     "servingTeam",
     "serverNumber",
     "currentGame",
+    "setScores",
     "scoreboardVisible",
     "status",
     "revision",
@@ -74,6 +77,20 @@ export function parseMatch(id: string, raw: unknown): WireMatch {
   if (d.matchType === "SINGLES" && d.serverNumber !== 1)
     throw new Error("Singles requires server 1");
   integer(d.currentGame, 1, 19);
+  if (d.setScores !== undefined) {
+    // Firebase may return one-based numeric keys as a sparse array.
+    const scores = d.setScores;
+    if (!Array.isArray(scores)) object(scores);
+    for (const [key, value] of Object.entries(scores as object)) {
+      if (Array.isArray(scores) && value === null) continue;
+      if (!/^(?:[1-9]|1[0-8])$/.test(key))
+        throw new Error("Invalid set number");
+      const score = object(value);
+      keys(score, ["teamA", "teamB"]);
+      integer(score.teamA, 0, 99);
+      integer(score.teamB, 0, 99);
+    }
+  }
   integer(d.revision, 0, Number.MAX_SAFE_INTEGER);
   integer(d.updatedAt, 1, Number.MAX_SAFE_INTEGER);
   for (const key of ["teamA", "teamB"]) {

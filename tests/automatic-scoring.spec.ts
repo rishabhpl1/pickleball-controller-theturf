@@ -215,6 +215,11 @@ test("remote atomic reducer retains strict Android schema and complete history t
   const finished = w;
   act({ type: "next-game" });
   expect(w.currentGame).toBe(2);
+  expect(w.setScores).toEqual({ 1: { teamA: 1, teamB: 0 } });
+  expect(
+    parseMatch("test", { ...w, setScores: [null, w.setScores?.[1]] })
+      .currentGame,
+  ).toBe(2);
   act({ type: "undo" });
   expect({
     ...w,
@@ -322,6 +327,15 @@ test("configuring game one preserves scores and serve and detects an existing wi
     { id: "3", uid: "u", at: 3 },
   );
   expect(next.current.wire.currentGame).toBe(2);
+  expect(next.current.wire.setScores).toEqual({ 1: { teamA: 11, teamB: 8 } });
+  const final = reduceScoring(
+    next.current.wire,
+    next,
+    { type: "correct", a: 13, b: 11 },
+    { id: "final", at: 10, uid: "controller" },
+  );
+  expect(final.current.wire.status).toBe("FINISHED");
+  expect(final.current.wire.setScores).toEqual(next.current.wire.setScores);
   expect(next.current.wire.teamA.score).toBe(0);
   expect(next.current.wire.teamB.score).toBe(0);
   expect(next.current.wire.teamA.gamesWon).toBe(1);

@@ -54,8 +54,15 @@ export function projectMatch(w: WireMatch, m: MockMatch): WireMatch {
     score: m.teams[id].score,
     gamesWon: m.teams[id].gamesWon,
   });
+  const wire = { ...w };
+  delete wire.setScores;
+  const previous = m.completed.filter((game) => game.number < m.gameNumber);
+  if (previous.length)
+    wire.setScores = Object.fromEntries(
+      previous.map(({ number, a, b }) => [number, { teamA: a, teamB: b }]),
+    );
   return {
-    ...w,
+    ...wire,
     tournamentName: m.tournament,
     matchType: m.format === "singles" ? "SINGLES" : "DOUBLES",
     teamA: team("a"),

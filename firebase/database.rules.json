@@ -79,6 +79,14 @@
         "updatedAt": {
           ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= now - 300000 && newData.val() <= now + 10000"
         },
+        "setScores": {
+          "$set": {
+            ".validate": "$set.matches(/^([1-9]|1[0-8])$/) && newData.hasChildren(['teamA','teamB'])",
+            "$team": {
+              ".validate": "($team == 'teamA' || $team == 'teamB') && newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 99"
+            }
+          }
+        },
         "$other": {
           ".validate": false
         }
